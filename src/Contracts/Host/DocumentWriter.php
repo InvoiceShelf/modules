@@ -10,7 +10,7 @@ use InvoiceShelf\Modules\Documents\Data\DocumentSnapshot;
 interface DocumentWriter
 {
     /**
-     * @param array{company_id:int, attributes:array<string,mixed>, items:list<array<string,mixed>>, taxes?:list<array<string,mixed>>|null, custom_fields?:iterable|null} $payload
+     * @param  array{company_id:int, attributes:array<string,mixed>, items:list<array<string,mixed>>, taxes?:list<array<string,mixed>>|null, custom_fields?:iterable|null}  $payload
      */
     public function create(string $type, array $payload): DocumentSnapshot;
 }
