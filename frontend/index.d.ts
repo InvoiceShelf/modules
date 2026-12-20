@@ -70,6 +70,44 @@ export interface EntityContext {
   refresh(): void | Promise<void>
 }
 
+/** Context for a row contribution, including data loaded once for the visible page. */
+export interface EntityListRowContext extends EntityContext {
+  readonly placement: 'list'
+  metadata(): Readonly<Record<string, unknown>>
+}
+
+/** A module-owned view shown alongside the host's views for an entity list. */
+export interface EntityListViewContribution extends ExtensionContribution {
+  entity: ExtensionEntity
+  label: string
+  icon: string
+  component: Component
+}
+
+/** Loads module-owned row details for a page of host records in one request. */
+export interface EntityListMetadataContribution extends ExtensionContribution {
+  entity: ExtensionEntity
+  load(records: readonly EntityRecord[]): Promise<Record<number, Record<string, unknown>>>
+}
+
+/** A host controlled column that can be added to an entity list. */
+export interface EntityListColumnContribution extends ExtensionContribution {
+  entity: ExtensionEntity
+  key: string
+  label: string
+  component?: Component
+  value?: (record: EntityRecord, metadata: Readonly<Record<string, unknown>>) => unknown
+  sortable?: boolean
+}
+
+/** A host controlled filter. The host owns query serialization and company scope. */
+export interface EntityListFilterContribution extends ExtensionContribution {
+  entity: ExtensionEntity
+  key: string
+  label: string
+  component: Component
+}
+
 /** Handed as the `context` prop to form actions and form sections, and to save hooks. */
 export interface EntityFormContext {
   readonly entity: ExtensionEntity
@@ -225,6 +263,14 @@ export interface InvoiceShelfExtensionApi {
   registerEntityFormSection(entity: ExtensionEntity, contribution: ComponentExtensionContribution): () => void
   /** Run after the host saved a record from its form. See `EntitySaveHookContribution`. */
   registerEntitySaveHook(entity: ExtensionEntity, contribution: EntitySaveHookContribution): () => void
+  /** Add a module-owned view to a host entity list. The view component owns its content and data loading. */
+  registerEntityListView(contribution: EntityListViewContribution): () => void
+  /** Add a component rendered in each host list row. It receives `context: EntityListRowContext`. */
+  registerEntityListRow(entity: ExtensionEntity, contribution: ComponentExtensionContribution): () => void
+  /** Load row metadata once per visible page for all matching row contributions. */
+  registerEntityListMetadata(contribution: EntityListMetadataContribution): () => void
+  registerEntityListColumn(contribution: EntityListColumnContribution): () => void
+  registerEntityListFilter(contribution: EntityListFilterContribution): () => void
   registerCompanySettingsNavigation(contribution: SettingsNavigationContribution): () => void
   registerAdminSettingsNavigation(contribution: SettingsNavigationContribution): () => void
   registerCompanySettingsPage(contribution: SettingsPageContribution): () => void
