@@ -102,6 +102,11 @@ key, label, optional component or value callback, and optional sortability.
 `EntityListFilterContribution` declares a filter component with an entity,
 stable key, and label.
 
+An `EntityListViewContribution` may declare `filter: { key, value }` without a
+component when selecting the view should keep the host list and apply a
+host-supported query filter. The host serializes that value with its normal
+list request. Views without `filter` continue to render their module component.
+
 ```ts
 extensions.registerEntityListColumn({
   id: 'example.invoice.reference',
@@ -151,7 +156,8 @@ Paths below are relative to the InvoiceShelf host repository.
 - `resources/scripts/extensions/types.ts` defines frontend types not yet
   present in the installed SDK package.
 - `resources/scripts/features/company/invoices/views/InvoiceIndexView.vue`
-  renders contributed invoice views and row metadata.
+  renders contributed invoice views and row metadata, and applies supported
+  contribution filters to the standard invoice list.
 - `tests/Feature/Modules/EloquentHostSettingsStoreTest.php` checks the backend
   contract bindings.
 

@@ -14,7 +14,7 @@ export interface ExtensionContribution {
 }
 
 export interface ComponentExtensionContribution extends ExtensionContribution {
-  component: Component
+  component?: Component
   props?: Record<string, unknown>
 }
 
@@ -82,6 +82,11 @@ export interface EntityListViewContribution extends ExtensionContribution {
   label: string
   icon: string
   component: Component
+  /** Apply a host-supported filter while keeping the standard entity list visible. */
+  filter?: {
+    key: string
+    value: string
+  }
 }
 
 /** Loads module-owned row details for a page of host records in one request. */
