@@ -344,3 +344,28 @@ See [RELEASING.md](RELEASING.md) for the protected GitHub environment configurat
 ## License
 
 This SDK is MIT-licensed; see [LICENSE.md](LICENSE.md). Official packages generated from its stubs default to `AGPL-3.0-only` and must include the source required to reproduce every shipped `dist/` asset.
+
+## New SDK Features
+
+The following generic host contracts and frontend declarations are proposed for
+Module API **1.8.0**. They are present in this checkout for review and are not
+part of the latest official SDK release, **3.7.0**. See the detailed
+[Module API 1.8 proposal](docs/module-api-1.8-proposal.md) before adopting them.
+
+- `AssetUrlResolver` resolves absolute script, style, and API URLs.
+- `DocumentReader` provides company-scoped invoice and estimate reads, batch
+  reads, and bounded search.
+- `DocumentWriter` creates invoices and estimates through host services.
+- `DocumentDelivery` sends documents through the configured host mail pipeline.
+- `DocumentSnapshot` provides scalar document data, minor-unit amounts, dates,
+  and related document IDs without exposing host models.
+- `FinancialDataReader` provides currency-grouped invoice, customer balance,
+  expense, payable, and supplier balance aggregates.
+- `DocumentBalanceChanged` and `PaymentChanged` provide typed lifecycle events.
+- `EntityListColumnContribution` and `EntityListFilterContribution` let modules
+  declare generic list columns and filters through the frontend extension API.
+
+These contracts keep authorization, company scoping, persistence, mail
+delivery, query serialization, and host list rendering in the host application.
+Estimate-to-invoice conversion and detailed purchase document reads are not
+included in this proposal.
