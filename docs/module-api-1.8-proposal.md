@@ -86,6 +86,11 @@ by currency. Its methods are:
 Date range methods accept ISO date strings. Balance methods accept a bounded
 result limit. Values in different currencies must be kept separate.
 
+`invoiceSummary()` excludes draft invoices from all totals and invoice counts.
+`outstandingByCustomer()` includes only unpaid or partially paid non-draft
+invoices with a positive due amount. Draft and zero-balance invoices contribute
+neither to its outstanding totals nor to its invoice counts.
+
 ## Lifecycle events
 
 The SDK adds these events under `InvoiceShelf\\Modules\\Events`:

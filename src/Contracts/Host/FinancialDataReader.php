@@ -7,10 +7,21 @@ namespace InvoiceShelf\Modules\Contracts\Host;
 /** Generic, company-scoped financial aggregates in minor units. */
 interface FinancialDataReader
 {
-    /** @return list<array{currency_code: string|null, invoice_count: int, invoiced_total: int, paid_total: int, outstanding_total: int}> */
+    /**
+     * Non-draft invoices within the date range, grouped by document currency.
+     * Draft invoices are excluded from all totals and invoice counts.
+     *
+     * @return list<array{currency_code: string|null, invoice_count: int, invoiced_total: int, paid_total: int, outstanding_total: int}>
+     */
     public function invoiceSummary(int $companyId, string $startDate, string $endDate): array;
 
-    /** @return list<array{currency_code: string|null, customer_id: int|null, outstanding_total: int, invoice_count: int}> */
+    /**
+     * Unpaid and partially paid non-draft invoices with a positive due amount,
+     * grouped by customer and document currency. Draft and zero-balance
+     * invoices are excluded from both outstanding totals and invoice counts.
+     *
+     * @return list<array{currency_code: string|null, customer_id: int|null, outstanding_total: int, invoice_count: int}>
+     */
     public function outstandingByCustomer(int $companyId, int $limit = 50): array;
 
     /**
